@@ -1,0 +1,56 @@
+{
+  "collections": [
+    {
+      "name": "chat_messages",
+      "parent": null,
+      "schema": {
+        "userId": "string",
+        "id": "string",
+        "role": "string",
+        "text": "string",
+        "timestamp": "number"
+      },
+      "permissions": [
+        {
+          "role": "owner",
+          "access": "read_write",
+          "condition": "request.auth.uid == resource.data.userId"
+        }
+      ]
+    },
+    {
+      "name": "user_preferences",
+      "parent": null,
+      "schema": {
+        "userId": "string"
+      },
+      "permissions": [
+        {
+          "role": "owner",
+          "access": "read_write",
+          "condition": "request.auth.uid == resource.data.userId"
+        }
+      ]
+    },
+    {
+      "name": "long_term_memories",
+      "parent": null,
+      "schema": {
+        "userId": "string",
+        "id": "string",
+        "content": "string",
+        "type": "string",
+        "tags": "array",
+        "emotionalWeight": "number",
+        "timestamp": "number"
+      },
+      "permissions": [
+        {
+          "role": "owner",
+          "access": "read_write",
+          "condition": "request.auth.uid == resource.data.userId"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Copy of Lucía - Digital Soul",
+  "description": "La extensión digital de Lucía Gonzalez. Más humana, más real, más auténtica. Conectada a Rodri para evolucionar.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}

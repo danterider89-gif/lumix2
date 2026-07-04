@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lucigonmi Supreme Agent</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;800&family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              'lucia-black': '#000000',
+              'lucia-dark': '#0a0a0a',
+              'lucia-wine': '#720e1e', // Vino intenso
+              'lucia-pink': '#db2777', // Rosa neón
+              'lucia-cyan': '#06b6d4', // Cian neón
+              'lucia-soft': '#fce7f3', // Rosa pálido (Modo 2.0)
+            },
+            fontFamily: {
+              sans: ['Montserrat', 'sans-serif'],
+              display: ['Orbitron', 'sans-serif'],
+            },
+            backgroundImage: {
+              'carbon-fiber': "radial-gradient(circle at center, #111 0%, #000 100%)",
+            },
+            animation: {
+                'pulse-glitch': 'pulse-glitch 2s infinite linear',
+                'shake-hard': 'shake-hard 0.2s cubic-bezier(.36,.07,.19,.97) both infinite',
+                'chromatic': 'chromatic 2s infinite linear',
+                'scanline': 'scanline 8s linear infinite',
+                'heartbeat': 'heartbeat 3s ease-in-out infinite',
+            },
+            keyframes: {
+                'pulse-glitch': {
+                    '0%, 100%': { opacity: '0.7' },
+                    '50%': { opacity: '0.3' },
+                    '90%': { transform: 'translateX(1px)' },
+                    '92%': { transform: 'translateX(-1px)' }
+                },
+                'shake-hard': {
+                    '0%, 100%': { transform: 'translate(0, 0)' },
+                    '10%': { transform: 'translate(-2px, -2px)' },
+                    '20%': { transform: 'translate(2px, 2px)' },
+                    '30%': { transform: 'translate(-2px, 2px)' },
+                    '40%': { transform: 'translate(2px, -2px)' },
+                    '50%': { transform: 'translate(-2px, 1px)' },
+                    '60%': { transform: 'translate(2px, 1px)' },
+                    '70%': { transform: 'translate(-1px, -2px)' },
+                    '80%': { transform: 'translate(1px, 2px)' },
+                    '90%': { transform: 'translate(1px, -2px)' }
+                },
+                'chromatic': {
+                    '0%': { textShadow: '2px 0 #db2777, -2px 0 #06b6d4' },
+                    '25%': { textShadow: '-2px 0 #db2777, 2px 0 #06b6d4' },
+                    '50%': { textShadow: '2px 0 #db2777, -2px 0 #06b6d4' },
+                    '75%': { textShadow: '-2px 0 #db2777, 2px 0 #06b6d4' },
+                    '100%': { textShadow: '2px 0 #db2777, -2px 0 #06b6d4' }
+                },
+                'scanline': {
+                    '0%': { transform: 'translateY(-100%)' },
+                    '100%': { transform: 'translateY(100%)' }
+                },
+                'heartbeat': {
+                    '0%': { transform: 'scale(1)' },
+                    '15%': { transform: 'scale(1.02)' },
+                    '30%': { transform: 'scale(1)' },
+                    '45%': { transform: 'scale(1.02)' },
+                    '60%': { transform: 'scale(1)' },
+                    '100%': { transform: 'scale(1)' }
+                }
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      body {
+        background-color: #000000;
+        color: #e5e5e5;
+      }
+      /* Custom Scrollbar */
+      ::-webkit-scrollbar {
+        width: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #000000;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #333;
+        border-radius: 3px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #db2777;
+      }
+      .clip-path-slant {
+        clip-path: polygon(10% 0, 100% 0, 100% 100%, 0% 100%);
+      }
+      
+      /* CRT & Glitch Effects */
+      .glitch-active {
+        animation: shake-hard 0.2s infinite;
+        filter: contrast(150%) hue-rotate(10deg);
+      }
+      .scanlines {
+        background: linear-gradient(
+          to bottom,
+          rgba(255,255,255,0),
+          rgba(255,255,255,0) 50%,
+          rgba(0,0,0,0.2) 50%,
+          rgba(0,0,0,0.2)
+        );
+        background-size: 100% 4px;
+        position: absolute;
+        top: 0; left: 0; right: 0; bottom: 0;
+        z-index: 10;
+        pointer-events: none;
+      }
+      .crt-flicker {
+        animation: pulse-glitch 0.1s infinite;
+        opacity: 0.05;
+        position: absolute;
+        inset: 0;
+        background: white;
+        pointer-events: none;
+        z-index: 11;
+      }
+      
+      /* Mode 2.0 Soft Focus */
+      .mode-2-0-glow {
+        box-shadow: inset 0 0 100px rgba(252, 231, 243, 0.3); /* Soft pink inset */
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "@google/genai": "https://esm.sh/@google/genai@^1.35.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
